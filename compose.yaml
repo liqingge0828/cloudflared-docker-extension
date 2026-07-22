@@ -1,0 +1,7 @@
+services:
+  cloudflared-extension:
+    image: ${DESKTOP_PLUGIN_IMAGE}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock.raw:/var/run/docker.sock

@@ -1,0 +1,5 @@
+packages:
+  - ui
+  - vm
+allowBuilds:
+  esbuild: true

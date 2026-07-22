@@ -1,0 +1,22 @@
+{
+  "name": "cloudflared-extension",
+  "private": true,
+  "version": "0.1.1",
+  "scripts": {
+    "dev:ui": "pnpm --filter @cloudflared-extension/ui dev",
+    "build": "pnpm -r run build",
+    "build:ui": "pnpm --filter @cloudflared-extension/ui build",
+    "build:vm": "pnpm --filter @cloudflared-extension/vm build",
+    "screenshot": "node scripts/screenshot.mjs",
+    "extension:build": "docker build -t liqingge20000828/cloudflared-tunnel-manager:0.1.1 -t liqingge20000828/cloudflared-tunnel-manager:latest .",
+    "extension:install": "docker extension install liqingge20000828/cloudflared-tunnel-manager:0.1.1 -f",
+    "extension:update": "docker extension update liqingge20000828/cloudflared-tunnel-manager:0.1.1 -f",
+    "extension:uninstall": "docker extension uninstall liqingge20000828/cloudflared-tunnel-manager",
+    "extension:publish": "docker buildx build --platform linux/amd64,linux/arm64 -t liqingge20000828/cloudflared-tunnel-manager:0.1.1 -t liqingge20000828/cloudflared-tunnel-manager:latest --push .",
+    "extension:dev-ui": "docker extension dev ui-source liqingge20000828/cloudflared-tunnel-manager http://localhost:3000",
+    "extension:dev-reset": "docker extension dev reset liqingge20000828/cloudflared-tunnel-manager"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

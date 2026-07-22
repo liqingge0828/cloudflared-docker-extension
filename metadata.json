@@ -1,0 +1,40 @@
+{
+  "icon": "assets/extension-icon.svg",
+  "vm": {
+    "composefile": "compose.yaml",
+    "exposes": {
+      "socket": "backend.sock"
+    }
+  },
+  "host": {
+    "binaries": [
+      {
+        "darwin": [
+          {
+            "path": "/darwin/cloudflared"
+          }
+        ],
+        "windows": [
+          {
+            "path": "/windows/cloudflared.exe"
+          }
+        ],
+        "linux": [
+          {
+            "path": "/linux/cloudflared"
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "dashboard-tab": {
+      "title": "Cloudflared",
+      "root": "/ui",
+      "src": "index.html",
+      "backend": {
+        "socket": "backend.sock"
+      }
+    }
+  }
+}

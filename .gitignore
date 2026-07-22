@@ -1,0 +1,9 @@
+node_modules
+dist
+ui/dist
+vm/dist
+*.log
+.DS_Store
+.pnpm-store
+.env
+.env.*
